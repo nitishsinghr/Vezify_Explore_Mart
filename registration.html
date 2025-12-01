@@ -1,0 +1,534 @@
+<!doctype html>
+<html lang="en" th:replace="base::layout(~{::section})">
+
+</html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="shortcut icon" href="https://github.com/nitishsinghr/Portfolios/blob/main/LOGO%20PNG.png?raw=true" type="image/x-icon">
+  <title>Vezify | Registration</title>
+  <!-- Bootstrap 5 -->
+   
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Header -->
+<nav class="navbar navbar-expand bg-white shadow-sm fixed-top">
+  <div class="container d-flex justify-content-between align-items-center">
+    
+    <!-- Logo and Title -->
+    <div class="d-flex align-items-center gap-2">
+      <img src="https://github.com/nitishsinghr/Portfolios/blob/main/LOGO%20PNG.png?raw=true" alt="Logo" style="height:40px; width:55px;">
+      <div>
+        <h4 class="mb-0 fw-bold text-danger">
+          <i class="fa fa-user-plus"></i> Sign Up
+        </h4>
+        <small class="text-muted">Join Vezify — Register</small>
+      </div>
+    </div>
+
+    <!-- Right Button -->
+    <div class="d-flex align-items-center gap-2" 
+         style="background-color: #b71c1c; border-radius: 5px; padding: 5px 6px;">
+      <a href="index.html" class="text-white text-decoration-none fw-bold">
+        <i class="fa fa-house text-white"></i> 
+      </a>
+    </div>
+
+  </div>
+</nav>
+
+<!-- Add space below navbar -->
+<style>
+body {
+  padding-top: 30px;
+  
+  margin: 0;
+  overflow-x: hidden;
+  background: #000;
+}
+
+.bg-video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+
+</style>
+<video class="bg-video" autoplay muted loop playsinline>
+  <source src="https://dm0qx8t0i9gc9.cloudfront.net/watermarks/video/VA6SJW4tgijzcn7ja/vegetables-in-the-shop_n1ue0d2tg__4322656c42da9eec7d6f5b8b6cf5965c__P360.mp4" type="video/mp4">
+</video>
+
+
+<form action="https://formspree.io/f/mqagozea" method="POST"  class="">
+  <div class="bg-overlay">
+
+  <section class="py-5">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-10">
+          <div class="card card-form overflow-hidden">
+            <div class="row g-0">
+              <!-- Left Side -->
+              <div
+                class="col-md-5 bg-light d-flex flex-column align-items-center justify-content-center text-center p-2">
+                <!-- <img src="/mystore/src/main/resources/static/images/buil.jpg" class="mb-2" alt="Logo"> -->
+                <h3 class="mb-2">Candidate Registration</h3>
+                <p class="text-muted">Fill the registration form to create your account.</p>
+                <img
+                  src="https://github.com/nitishsinghr/Portfolios/blob/main/VEGGIES%20EXP.png?raw=true"
+                  class="img-fluid mt-3" alt="Illustration">
+              </div>
+
+              <!-- Right Side Form -->
+
+      
+
+                <div class="col-md-7 p-4">
+                  <h4 class="mb-3">Registration Form</h4>
+                  <form id="registerForm" novalidate>
+                    <div class="row g-3">
+                      <!-- First Name -->
+                      <div class="col-sm-6">
+                        <label for="fname" class="form-label">First Name</label>
+                        <div class="input-group">
+                          <span class="input-group-text form-icon"><i class="fa-regular fa-user"></i></span>
+                          <input type="text" id="fname" class="form-control" placeholder="Enter first name"
+                            th:field="${dto.fname}" required>
+                          <div class="invalid-feedback">Enter first name</div>
+                        </div>
+                      </div>
+                      <!-- Last Name -->
+                      <div class="col-sm-6">
+                        <label for="lname" class="form-label">Last Name</label>
+                        <div class="input-group">
+                          <span class="input-group-text form-icon"><i class="fa-regular fa-user"></i></span>
+                          <input type="text" id="lname" class="form-control" placeholder="Enter last name"
+                            th:field="${dto.lname}" required>
+                          <div class="invalid-feedback">Enter last name</div>
+                        </div>
+                      </div>
+
+                      <!-- Mobile with Country Code -->
+                      <div class="col-sm-6">
+                        <label class="form-label">Mobile Number</label>
+                        <div class="input-group">
+                          <span class="input-group-text form-icon"><i class="fa-solid fa-phone"></i></span>
+                          <select id="countryCode" class="form-select" style="max-width: 90px;" required>
+                            <option value="+91">+91</option>
+
+                          </select>
+                          <input type="tel" id="mobile" class="form-control" placeholder="9876543210"
+                            th:field="${dto.mob}" required>
+                          <div class="invalid-feedback">Enter valid mobile number (10 digits)</div>
+                        </div>
+                      </div>
+
+                      <!-- Email -->
+                      <div class="col-sm-6">
+                        <label for="email" class="form-label">Email</label>
+                        <div class="input-group">
+                          <span class="input-group-text form-icon"><i class="fa-regular fa-envelope"></i></span>
+                          <input type="email" id="email" class="form-control" placeholder="you@example.com"
+                            th:field="${dto.email}" required>
+                          <div class="invalid-feedback">Enter valid email</div>
+                        </div>
+                      </div>
+
+                      <!-- State -->
+                      <div class="col-sm-6">
+                        <label for="state" class="form-label">State</label>
+                        <select id="state" class="form-select" th:field="${dto.state}" required>
+                          <option value="">Select State</option>
+                          <option>Andhra Pradesh</option>
+                          <option>Arunachal Pradesh</option>
+                          <option>Assam</option>
+                          <option>Bihar</option>
+                          <option>Chhattisgarh</option>
+                          <option>Goa</option>
+                          <option>Gujarat</option>
+                          <option>Haryana</option>
+                          <option>Himachal Pradesh</option>
+                          <option>Jharkhand</option>
+                          <option>Karnataka</option>
+                          <option>Kerala</option>
+                          <option>Madhya Pradesh</option>
+                          <option>Maharashtra</option>
+                          <option>Manipur</option>
+                          <option>Meghalaya</option>
+                          <option>Mizoram</option>
+                          <option>Nagaland</option>
+                          <option>Odisha</option>
+                          <option>Punjab</option>
+                          <option>Rajasthan</option>
+                          <option>Sikkim</option>
+                          <option>Tamil Nadu</option>
+                          <option>Telangana</option>
+                          <option>Tripura</option>
+                          <option>Uttar Pradesh</option>
+                          <option>Uttarakhand</option>
+                          <option>West Bengal</option>
+                          <option>Delhi</option>
+                        </select>
+                        <div class="invalid-feedback">Select state</div>
+                      </div>
+
+                      <!-- District -->
+                      <div class="col-sm-6">
+                        </select>
+                        <label for="state" class="form-label">District</label>
+                        <select id="district" class="form-select" th:field="${dto.district}" required>
+                          <option value="">Select District</option>
+
+                          <!-- Uttar Pradesh -->
+
+                          <option>Agra</option>
+                          <option>Aligarh</option>
+                          <option>Allahabad (Prayagraj)</option>
+                          <option>Ambedkar Nagar</option>
+                          <option>Amethi</option>
+                          <option>Amroha</option>
+                          <option>Auraiya</option>
+                          <option>Azamgarh</option>
+                          <option>Baghpat</option>
+                          <option>Bahraich</option>
+                          <option>Ballia</option>
+                          <option>Balrampur</option>
+                          <option>Banda</option>
+                          <option>Barabanki</option>
+                          <option>Bareilly</option>
+                          <option>Basti</option>
+                          <option>Bhadohi</option>
+                          <option>Bijnor</option>
+                          <option>Budaun</option>
+                          <option>Bulandshahr</option>
+                          <option>Chandauli</option>
+                          <option>Chitrakoot</option>
+                          <option>Deoria</option>
+                          <option>Etah</option>
+                          <option>Etawah</option>
+                          <option>Ayodhya (Faizabad)</option>
+                          <option>Farrukhabad</option>
+                          <option>Fatehpur</option>
+                          <option>Firozabad</option>
+                          <option>Gautam Buddha Nagar (Noida)</option>
+                          <option>Ghaziabad</option>
+                          <option>Ghazipur</option>
+                          <option>Gonda</option>
+                          <option>Gorakhpur</option>
+                          <option>Hamirpur</option>
+                          <option>Hapur</option>
+                          <option>Hardoi</option>
+                          <option>Hathras</option>
+                          <option>Jalaun</option>
+                          <option>Jaunpur</option>
+                          <option>Jhansi</option>
+                          <option>Kannauj</option>
+                          <option>Kanpur Dehat</option>
+                          <option>Kanpur Nagar</option>
+                          <option>Kanshiram Nagar (Kasganj)</option>
+                          <option>Kaushambi</option>
+                          <option>Kushinagar</option>
+                          <option>Lakhimpur Kheri</option>
+                          <option>Lalitpur</option>
+                          <option>Lucknow</option>
+                          <option>Maharajganj</option>
+                          <option>Mahoba</option>
+                          <option>Mainpuri</option>
+                          <option>Mathura</option>
+                          <option>Mau</option>
+                          <option>Meerut</option>
+                          <option>Mirzapur</option>
+                          <option>Moradabad</option>
+                          <option>Muzaffarnagar</option>
+                          <option>Pilibhit</option>
+                          <option>Pratapgarh</option>
+                          <option>Raebareli</option>
+                          <option>Rampur</option>
+                          <option>Saharanpur</option>
+                          <option>Sambhal</option>
+                          <option>Sant Kabir Nagar</option>
+                          <option>Shahjahanpur</option>
+                          <option>Shamli</option>
+                          <option>Shravasti</option>
+                          <option>Siddharthnagar</option>
+                          <option>Sitapur</option>
+                          <option>Sonbhadra</option>
+                          <option>Sultanpur</option>
+                          <option>Unnao</option>
+                          <option>Varanasi</option>
+                          </optgroup>
+
+                          <!-- Maharashtra -->
+
+                          <option>Ahmednagar</option>
+                          <option>Akola</option>
+                          <option>Amravati</option>
+                          <option>Aurangabad</option>
+                          <option>Beed</option>
+                          <option>Bhandara</option>
+                          <option>Buldhana</option>
+                          <option>Chandrapur</option>
+                          <option>Dhule</option>
+                          <option>Gadchiroli</option>
+                          <option>Gondia</option>
+                          <option>Hingoli</option>
+                          <option>Jalgaon</option>
+                          <option>Jalna</option>
+                          <option>Kolhapur</option>
+                          <option>Latur</option>
+                          <option>Mumbai City</option>
+                          <option>Mumbai Suburban</option>
+                          <option>Nagpur</option>
+                          <option>Nanded</option>
+                          <option>Nandurbar</option>
+                          <option>Nashik</option>
+                          <option>Osmanabad</option>
+                          <option>Palghar</option>
+                          <option>Parbhani</option>
+                          <option>Pune</option>
+                          <option>Raigad</option>
+                          <option>Ratnagiri</option>
+                          <option>Sangli</option>
+                          <option>Satara</option>
+                          <option>Sindhudurg</option>
+                          <option>Solapur</option>
+                          <option>Thane</option>
+                          <option>Wardha</option>
+                          <option>Washim</option>
+                          <option>Yavatmal</option>
+                          </optgroup>
+                        </select>
+
+                      </div>
+                      <!-- Address -->
+                      <div class="col-12">
+                        <label for="address" class="form-label">Full Address</label>
+                        <textarea id="address" class="form-control" rows="3" placeholder="Enter your full address"
+                          th:field="${dto.address}" required></textarea>
+                        <div class="invalid-feedback">Enter your address</div>
+                      </div>
+
+                      <!-- Password -->
+                      <div class="col-sm-6">
+                        <label for="password" class="form-label">Create Username</label>
+                        <div class="input-group">
+                          <span class="input-group-text form-icon"><i class="fa-regular fa-user"></i></span>
+                          <input type="text" id="text" class="form-control" placeholder="Enter Username"
+                            th:field="${dto.Username}" required minlength="12">
+                          <div class="invalid-feedback">Username must be at least 12 characters</div>
+                        </div>
+                      </div>
+
+                      <!-- Confirm Password -->
+                      <div class="col-sm-6">
+                        <label for="confirmPassword" class="form-label">Create Password</label>
+                        <div class="input-group">
+                          <span class="input-group-text form-icon"><i class="fa-solid fa-lock"></i></span>
+                          <input type="password" id="confirmPassword" class="form-control"
+                            placeholder="Confirm password" th:field="${dto.password}" required>
+                          <div class="invalid-feedback">Passwords do not match</div>
+                        </div>
+                      </div>
+
+
+                      <!-- Terms -->
+                      <div class="col-12 d-flex align-items-center">
+                        <input type="checkbox" id="terms" class="form-check-input me-2" required>
+                        <label for="terms" class="form-check-label small">I agree to the terms and conditions</label>
+                        <div class="invalid-feedback ms-2">Required</div>
+                      </div>
+
+                      <!-- Buttons -->
+                      <div class="col-12 text-end">
+                        <button type="button" class="btn btn-secondary me-2"><i class="fa-solid fa-xmark me-1"></i>
+                          Close</button>
+                        <button type="submit" class="btn btn-success" id="registerBtn" onclick="call()">
+                          <i class="fa-solid fa-user-plus me-1"></i> Register
+                        </button>
+                      </div>
+
+                      <div class="text-center mt-2">
+                        <a href="login.html" class="text-decoration-none text-dark">Go back ? Login </a>
+                      </div>
+
+                    </div>
+                  </form>
+                </div>
+              </form>
+              
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function call() {
+      alert("✅ Registration Successful! Redirecting to Dashboard Under Processing...");
+      window.location.href = "userdasboard.html";
+      setTimeout(() => {
+        alert("🚧 Dashboard Under Processing! Please wait while we set things up for you.");
+      }, 1000);
+      setTimeout(() => {
+        alert("🔄 Redirecting to Home Page...");
+        window.location.href = "index.html";
+      }, 3000);
+
+    }
+
+
+    (() => {
+      const form = document.getElementById('registerForm');
+      const mobile = document.getElementById('mobile');
+      const email = document.getElementById('email');
+      const stateSelect = document.getElementById('state');
+      const districtSelect = document.getElementById('district');
+
+      // Example district data
+      const districts = {
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Varanasi", "Agra"],
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur"],
+        "Delhi": ["New Delhi", "Dwarka", "Rohini"],
+        "Bihar": ["Patna", "Gaya", "Bhagalpur"],
+        "Gujarat": ["Ahmedabad", "Surat", "Vadodara"]
+      };
+
+      // Populate districts based on state
+      stateSelect.addEventListener('change', () => {
+        const state = stateSelect.value;
+        districtSelect.innerHTML = '<option value=\"\">Select District</option>';
+        if (districts[state]) {
+          districts[state].forEach(d => {
+            const opt = document.createElement('option');
+            opt.textContent = d;
+            districtSelect.appendChild(opt);
+          });
+        }
+      });
+
+      // Form submit validation
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        let valid = true;
+
+        // Mobile validation
+        const mobilePattern = /^[0-9]{10}$/;
+        if (!mobilePattern.test(mobile.value)) {
+          mobile.setCustomValidity("Invalid");
+          valid = false;
+        } else {
+          mobile.setCustomValidity("");
+        }
+
+        // Email validation
+        const emailPattern = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+        if (!emailPattern.test(email.value)) {
+          email.setCustomValidity("Invalid");
+          valid = false;
+        } else {
+          email.setCustomValidity("");
+        }
+
+        if (!form.checkValidity() || !valid) {
+          form.classList.add('was-validated');
+          return;
+        }
+
+        // If valid → success
+        alert("✅ Registration Successful!");
+        form.reset();
+        form.classList.remove('was-validated');
+        districtSelect.innerHTML = '<option value=\"\">Select District</option>';
+      });
+    })();
+
+    // Form submit validation
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+
+      // Mobile validation
+      const mobilePattern = /^[0-9]{10}$/;
+      if (!mobilePattern.test(mobile.value)) {
+        mobile.setCustomValidity("Invalid");
+        valid = false;
+      } else {
+        mobile.setCustomValidity("");
+      }
+
+      // Email validation
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email.value)) {
+        email.setCustomValidity("Invalid");
+        valid = false;
+      } else {
+        email.setCustomValidity("");
+      }
+
+      // Password validation
+      const password = document.getElementById('password');
+      const confirmPassword = document.getElementById('confirmPassword');
+
+      if (password.value.length < 6) {
+        password.setCustomValidity("Invalid");
+        valid = false;
+      } else {
+        password.setCustomValidity("");
+      }
+
+      if (password.value !== confirmPassword.value) {
+        confirmPassword.setCustomValidity("Invalid");
+        valid = false;
+      } else {
+        confirmPassword.setCustomValidity("");
+      }
+
+      if (!form.checkValidity() || !valid) {
+        form.classList.add('was-validated');
+        return;
+      }
+
+      // If valid → success
+      alert("✅ Registration Successful!");
+      form.reset();
+      form.classList.remove('was-validated');
+      districtSelect.innerHTML = '<option value=\"\">Select District</option>';
+    });
+
+
+    document.getElementById('registerBtn').addEventListener('click', function (e) {
+      e.preventDefault(); // Prevent default form submission
+
+      // Form validation (if any)
+      const form = document.getElementById('registrationForm'); // your form id
+      if (!form.checkValidity()) {
+        form.classList.add('was-validated');
+        return;
+      }
+
+      // Optional: Save data to localStorage / send to server
+      // localStorage.setItem('userData', JSON.stringify({name:..., email:...}));
+
+      // Redirect to dashboard page after registration
+      window.location.href = 'user-dashboard.html'; // your dashboard page link
+    });
+
+
+
+  </script>
+</body>
+
+</html>

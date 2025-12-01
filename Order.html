@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vezify | Online Order</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        .step {
+            display: none;
+        }
+
+        .step.active {
+            display: block;
+        }
+
+        .progress-container {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+
+        .progress-step {
+            text-align: center;
+            width: 20%;
+            position: relative;
+        }
+
+        .progress-step::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            height: 3px;
+            width: 100%;
+            background: #ccc;
+            z-index: -1;
+        }
+
+        .progress-step:last-child::after {
+            display: none;
+        }
+
+        .progress-step.active .step-number {
+            background: #dc3545;
+            color: #fff;
+        }
+
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #ccc;
+            display: inline-block;
+            line-height: 30px;
+            margin-bottom: 5px;
+        }
+
+        .btn-dark-red {
+            background-color: #dc3545;
+            color: #fff;
+            border: none;
+        }
+
+        .btn-dark-red:hover {
+            background-color: #b02a37;
+        }
+
+        .qr-image {
+            display: none;
+            max-width: 200px;
+            margin-top: 10px;
+        }
+
+        .order-summary {
+            background: #fff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .footer {
+            background: #222;
+            color: #fff;
+            padding: 2rem 0;
+        }
+
+        .footer a {
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .footer .important-links a:hover {
+            text-decoration: underline;
+        }
+
+        .enquiry-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 1050;
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #b71c1c;
+            color: #fff;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+            font-size: 1.6rem;
+            animation: blink 1s infinite;
+            border: none;
+        }
+
+        .enquiry-btn i {
+            margin: 0;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.5;
+            }
+        }
+
+
+        @media (max-width: 768px) {
+            .search-box {
+                max-width: 100%;
+            }
+
+            .navbar-nav {
+                text-align: center;
+
+            }
+
+            .owner-card-content {
+                padding: 1rem;
+            }
+
+            .chatbot {
+                width: 95vw;
+            }
+        }
+
+        .navbar {
+
+            position: sticky;
+            top: 0px;
+            z-index: 1010;
+
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+
+    <nav class="navbar navbar-expand bg-white shadow-sm mb-3">
+        <div class="container d-flex justify-content-between align-items-center">
+            <div>
+                <h4 class="mb-0 fw-bold">
+                    <i class="fa fa-cart-shopping text-danger"></i>
+                    Place Your Order
+                </h4>
+                <small class="text-muted">Fast Delivery & Best Quality Guaranteed</small>
+            </div>
+            <div style="background-color: #b71c1c; border-radius: 7px;" class="d-flex align-items-center gap-2">
+                <a style="color: white;" href="index.html" class="btn btn-green">
+                    <i style="color: white;" class="fa fa-house"></i> Home
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="container my-4" id="orderContainer">
+        <div class="text-center mb-3">
+            <img src="https://github.com/nitishsinghr/Portfolios/blob/main/LOGO%20PNG.png?raw=true" width="100"
+                alt="Vezify Logo">
+            <h3>Vezify | Online Order</h3>
+            <i class="fa fa-location-dot me-1"></i> Sara Business Hub, SBH-U-02, Ground Floor, Chakan, Pune – 410501,
+        </div>
+
+        <!-- Progress bar -->
+        <div class="progress-container mb-4">
+            <div class="progress-step active" data-step="0">
+                <div class="step-number">1</div><small>Personal</small>
+            </div>
+            <div class="progress-step" data-step="1">
+                <div class="step-number">2</div><small>Address</small>
+            </div>
+            <div class="progress-step" data-step="2">
+                <div class="step-number">3</div><small>Products</small>
+            </div>
+            <div class="progress-step" data-step="3">
+                <div class="step-number">4</div><small>Payment</small>
+            </div>
+            <div class="progress-step" data-step="4">
+                <div class="step-number">5</div><small>Done</small>
+            </div>
+        </div>
+
+        <form id="orderForm" action="https://formspree.io/f/mqagozea" method="POST" target="_blank">
+
+            <!-- Step 1: Personal -->
+            <div class="step active" data-step="0">
+                <div class="mb-3">
+                    <label>Full Name</label>
+                    <input type="text" class="form-control" name="fullname" id="fullname" required>
+                </div>
+                <div class="mb-3">
+                    <label>Mobile Number</label>
+                    <input type="tel" class="form-control" name="mobile" id="mobile" placeholder=""
+                        pattern="[0-9]{10}" required>
+                </div>
+                <button style="background-color: rgb(192, 189, 189); color: white;" class="btn  w-20"
+                    onclick="window.location.href='index.html'">
+                    </i>Close
+                </button>
+
+                <button type="button" class="btn btn-dark-red next-step">Proceed to Next</button>
+            </div>
+
+            <!-- Step 2: Address -->
+            <div class="step" data-step="1">
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" class="form-control" name="email" id="email" placeholder="you@example.com"
+                        required>
+                </div>
+                <div class="mb-3">
+                    <label>Address</label>
+                    <textarea class="form-control" name="address" id="address" rows="3" required></textarea>
+                </div>
+                <button type="button" class="btn btn-secondary prev-step">Back</button>
+                <button type="button" class="btn btn-dark-red next-step">Next</button>
+            </div>
+
+            <!-- Step 3: Products -->
+            <div class="step" data-step="2">
+                <div class="mb-3">
+                    <label>Product Name</label>
+                    <input type="text" class="form-control" id="productName" placeholder="Enter product name">
+                </div>
+                <div class="mb-3">
+                    <label>Quantity</label>
+                    <input type="number" class="form-control" id="productQty" min="1" value="1">
+                </div>
+                <button type="button" class="btn btn-info mb-2" id="addProduct">Add Product</button>
+                <div class="order-summary" id="orderSummary">No products added yet.</div>
+                <br>
+                <button type="button" class="btn btn-secondary prev-step">Back</button>
+                <button type="button" class="btn btn-dark-red next-step">Next</button>
+            </div>
+
+            <!-- Step 4: Payment -->
+            <div class="step" data-step="3">
+                <div class="mb-3">
+                    <label>Payment Method</label>
+                    <select id="paymentMethod" class="form-select" required>
+                        <option value="">Select Payment</option>
+                        <option value="online">Online (QR)</option>
+                        <option value="offline">Offline (After Delivery)</option>
+                    </select>
+                    <img src="https://github.com/nitishsinghr/Portfolios/blob/main/VEZIFY%20QR.jpg?raw=true" class="qr-image" id="qrImage">
+                </div>
+                <div class="form-check mb-3">
+                    <input type="checkbox" class="form-check-input" id="terms" required>
+                    <label class="form-check-label" for="terms">I agree to the terms & conditions</label>
+                </div>
+                <button type="button" class="btn btn-secondary prev-step">Back</button>
+                <button type="submit" class="btn btn-dark-red">Submit</button>
+                <button type="button" class="btn btn-warning" id="cancelBtn">Cancel</button>
+            </div>
+
+            <!-- Step 5: Done -->
+            <div class="step text-center" data-step="4">
+                <h3>✅ Order Successful!</h3>
+                <p>Owner: Vezify Shop</p>
+                <p>Address: 123 Market Road, Pune, Maharashtra</p>
+                <p>Contact: +91 9876543210</p>
+                <div id="receiptContent" class="text-start border p-3 my-2" style="background:#fff;">
+                    <!-- Filled dynamically -->
+                </div>
+                <button type="button" class="btn btn-dark-red" id="downloadBtn">Download Receipt</button>
+                <button type="button" class="btn btn-secondary" id="doneBtn">Done</button>
+            </div>
+
+        </form>
+
+
+    </div>
+    <!-- Footer -->
+    <footer class="footer mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <img src="https://github.com/nitishsinghr/Portfolios/blob/main/LOGO%20PNG.png?raw=true" alt="Logo"
+                        style="height:40px; width:55px;">
+                    <p><i class="fa fa-map-marker-alt"></i> Sara Business Hub, SBH-U-02, Ground Floor, Talegaon Chakan
+                        Road, Kharabwadi, Chakan, Pune – 410501<br>
+                        Email: info@mystore.com<br>
+                        Phone: +91 9336629726 / +91 9005735437
+                    </p>
+                </div>
+                <div class="col-md-4 mb-3 important-links">
+                    <h5 class="fw-bold mb-3">Important Links</h5>
+                    <nav aria-label="Footer Important Links">
+                        <ul class="list-unstyled d-flex flex-column gap-2">
+                            <li>
+                                <a href="/index.html" class="d-flex align-items-center gap-2">
+                                    <i class="fa fa-home text-danger"></i> Home
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#about" class="d-flex align-items-center gap-2">
+                                    <i class="fa fa-info-circle text-danger"></i> About
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#products" class="d-flex align-items-center gap-2">
+                                    <i class="fa fa-box-open text-danger"></i> Products
+                                </a>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <div class="col-md-4 mb-3 text-center">
+                    <h5 class="fw-bold">Contact Us</h5>
+                    <form class="d-flex mb-2">
+                        <input type="email" class="form-control me-2" placeholder="Your Email">
+                        <button class="btn btn-dark-red" type="submit"><i class="fa fa-paper-plane"></i></button>
+                    </form>
+                    <div>
+                        <i class="fa fa-map-marker-alt"></i> Current Location: SARA CITY, CHAKAN, MAHARASHTRA
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-3">
+                &copy; 2025 VEZIFY | Explore Mart All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script>
+        let currentStep = 0;
+        const steps = document.querySelectorAll('.step');
+        const progressSteps = document.querySelectorAll('.progress-step');
+        const orderSummary = document.getElementById('orderSummary');
+        const productList = [];
+        const receiptContent = document.getElementById('receiptContent');
+
+        function updateProgress() {
+            progressSteps.forEach((ps, idx) => ps.classList.toggle('active', idx <= currentStep));
+        }
+
+        // Next / Prev buttons
+        document.querySelectorAll('.next-step').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const stepEl = steps[currentStep];
+                const inputs = stepEl.querySelectorAll('input, textarea, select');
+                for (let input of inputs) { if (!input.checkValidity()) { input.reportValidity(); return; } }
+                steps[currentStep].classList.remove('active');
+                currentStep++;
+                steps[currentStep].classList.add('active');
+                updateProgress();
+            });
+        });
+        document.querySelectorAll('.prev-step').forEach(btn => {
+            btn.addEventListener('click', () => {
+                steps[currentStep].classList.remove('active');
+                currentStep--;
+                steps[currentStep].classList.add('active');
+                updateProgress();
+            });
+        });
+
+        // Product addition
+        document.getElementById('addProduct').addEventListener('click', () => {
+            const name = document.getElementById('productName').value.trim();
+            const qty = parseInt(document.getElementById('productQty').value);
+            if (name && qty > 0) { productList.push({ name, qty }); renderProducts(); }
+        });
+        function renderProducts() {
+            if (productList.length === 0) { orderSummary.innerHTML = 'No products added yet.'; return; }
+            let html = '<ul class="list-group">';
+            let total = 0;
+            productList.forEach(p => { html += `<li class="list-group-item d-flex justify-content-between">${p.name} <span>Qty: ${p.qty}</span></li>`; total += p.qty; });
+            html += `</ul><p>Total Items: ${total}</p>`;
+            orderSummary.innerHTML = html;
+        }
+
+        // Payment toggle
+        const paymentSelect = document.getElementById('paymentMethod');
+        const qrImage = document.getElementById('qrImage');
+        paymentSelect.addEventListener('change', () => { qrImage.style.display = paymentSelect.value === 'online' ? 'block' : 'none'; });
+
+        // Cancel button
+        document.getElementById('cancelBtn').addEventListener('click', () => location.href = '/');
+
+        // Form submit → Step 5 & auto receipt
+        document.getElementById('orderForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const form = e.target;
+
+            // Validate terms
+            const terms = document.getElementById('terms');
+            if (!terms.checked) { alert("Please agree to terms"); return; }
+
+            // Save products as hidden inputs for Formspree
+            document.querySelectorAll('.product-summary').forEach(p => p.remove());
+            productList.forEach((p, i) => {
+                const inp = document.createElement('input');
+                inp.type = 'hidden'; inp.name = `product_${i}`; inp.value = `${p.name} x ${p.qty}`;
+                inp.classList.add('product-summary'); form.appendChild(inp);
+            });
+
+            // Fill receipt content
+            receiptContent.innerHTML = `
+    <h5>Vezify Shop</h5>
+    <p>123 Market Road, Pune, Maharashtra</p>
+    <hr>
+    <p><strong>Customer:</strong> ${document.getElementById('fullname').value}</p>
+    <p><strong>Mobile:</strong> ${document.getElementById('mobile').value}</p>
+    <p><strong>Email:</strong> ${document.getElementById('email').value}</p>
+    <p><strong>Address:</strong> ${document.getElementById('address').value}</p>
+    <hr>
+    <p><strong>Products:</strong></p>
+    <ul>${productList.map(p => `<li>${p.name} x ${p.qty}</li>`).join('')}</ul>
+    <p><strong>Payment:</strong> ${paymentSelect.value === 'online' ? 'Online (QR)' : 'Offline (After Delivery)'}</p>
+  `;
+
+            // Move to step 5
+            steps[currentStep].classList.remove('active');
+            currentStep++;
+            steps[currentStep].classList.add('active');
+            updateProgress();
+
+            // Send to Formspree
+            form.submit();
+        });
+
+        // Download receipt
+        document.getElementById('downloadBtn').addEventListener('click', () => {
+            html2canvas(document.getElementById('receiptContent')).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'order_receipt.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        });
+
+        // Done button
+        document.getElementById('doneBtn').addEventListener('click', () => location.href = '/');
+
+    </script>
+</body>
+
+</html>

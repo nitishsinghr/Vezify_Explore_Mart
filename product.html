@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vezify | Products</title>
+
+  <!-- Favicon / Logo -->
+  <link rel="shortcut icon" href="https://github.com/nitishsinghr/Portfolios/blob/main/LOGO%20PNG.png?raw=true" type="image/x-icon">
+
+  <!-- Bootstrap + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <style>
+    :root{
+      --dark-red:#8B0000;
+      --green:#2e7d32;
+      --muted:#6c757d;
+      --card-shadow:0 4px 16px rgba(0,0,0,.08);
+    }
+    body{background:#f7f8fa}
+    .navbar{position:sticky; top:0; z-index:1030}
+    .brand{
+      display:flex; align-items:center; gap:.55rem;
+    }
+    .brand img{height:36px; width:auto}
+    .brand span{font-weight:800; letter-spacing:.4px}
+    .cart-icon{position:relative}
+    .cart-count{
+      position:absolute; top:-6px; right:-8px; background:var(--green); color:#fff;
+      border-radius:50%; font-size:.75rem; padding:2px 6px; line-height:1;
+    }
+    .card-product{
+      border:none; border-radius:12px; box-shadow:var(--card-shadow);
+      transition:transform .2s ease, box-shadow .2s ease; background:#fff; height:100%;
+    }
+    .card-product:hover{transform:translateY(-4px); box-shadow:0 8px 26px rgba(0,0,0,.12)}
+    .card-product img{border-top-left-radius:12px; border-top-right-radius:12px; object-fit:cover; width:100%; height:165px}
+    .badge-type{background:#e9ecef; color:#111; font-weight:600}
+    .btn-dark-red{background:var(--dark-red); color:#fff}
+    .btn-dark-red:hover{filter:brightness(.93)}
+    .btn-green{background:var(--green); color:#fff}
+    .btn-green:hover{filter:brightness(.94)}
+    .rating i{color:#FFC107}
+    .price{font-weight:800}
+
+    /* search + autosuggest */
+    .search-wrap{position:relative}
+    .suggest-box{
+      position:absolute; top:100%; left:0; right:0; z-index:1020;
+      background:#fff; border:1px solid #e5e7eb; border-top:none; border-radius:0 0 .5rem .5rem;
+      max-height:260px; overflow:auto; display:none;
+      box-shadow:0 10px 20px rgba(0,0,0,.08);
+    }
+    .suggest-item{
+      padding:.55rem .75rem; cursor:pointer; display:flex; justify-content:space-between; align-items:center;
+    }
+    .suggest-item:hover{background:#f5f6f7}
+    .suggest-type{font-size:.75rem; color:var(--muted)}
+
+    /* grid responsive: xs=2 per row */
+    .col-6-2 {flex:0 0 auto; width:50%}
+    @media (min-width:768px){ .col-md-4-3{flex:0 0 auto; width:33.3333%} }
+    @media (min-width:992px){ .col-lg-3-4{flex:0 0 auto; width:25%} }
+
+    .qty-wrap input[type=number]{width:72px}
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<nav class="navbar navbar-expand bg-white border-bottom shadow-sm">
+  <div class="container py-2">
+    <a class="navbar-brand brand" href="#">
+      <img alt="Vezify" src="https://github.com/nitishsinghr/Portfolios/blob/main/LOGO%20PNG.png?raw=true" loading="lazy">
+      <span>Vezify</span>
+    </a>
+
+    <div class="ms-auto d-flex align-items-center gap-2">
+      <a href="index.html" class="btn btn-green"><i class="fa fa-house"></i></a>
+      <button id="cartBtn" class="btn position-relative cart-icon" type="button" title="Cart">
+        <i class="fa fa-shopping-cart fa-lg"></i>
+        <span id="cartCount" class="cart-count">0</span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- Search -->
+<section class="py-3">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8">
+        <div class="search-wrap">
+          <div class="input-group">
+            <span class="input-group-text"><i class="fa fa-search"></i></span>
+            <input id="searchInput" type="text" class="form-control" placeholder="Search fruits, vegetables…">
+            <button id="searchBtn" class="btn btn-dark-red">Search</button>
+            <button id="resetBtn" class="btn btn-outline-secondary" style="display:none;">Reset</button>
+          </div>
+          <div id="suggestBox" class="suggest-box"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Grid -->
+<main class="pb-4">
+  <div class="container">
+    <div id="productGrid" class="row g-3"></div>
+    <nav class="mt-4">
+      <ul id="pagination" class="pagination justify-content-center"></ul>
+    </nav>
+  </div>
+</main>
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title"><i class="fa fa-shopping-cart text-success me-2"></i>Your Cart</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div id="cartItems" class="modal-body"></div>
+      <div class="modal-footer justify-content-between">
+        <div class="fw-bold">Total: ₹<span id="cartTotal">0</span></div>
+        <div class="d-flex gap-2">
+          <button id="clearCartBtn" class="btn btn-outline-danger"><i class="fa fa-trash"></i> Clear</button>
+          <a href="Order.html" class="btn btn-green"><i class="fa fa-credit-card"></i> Checkout</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+/* ===================== DATA (30 Items, real images) ===================== */
+const products = [
+  // Vegetables
+  {id:1,  title:'Tomato',        about:'Fresh red tomatoes',         price:25, unit:'kg', rating:4, type:'Vegetable', image:'https://m.media-amazon.com/images/I/4109t2-iaPL._AC_UF1000,1000_QL80_.jpg'},
+  {id:2,  title:'Potato',        about:'Organic potatoes',           price:20, unit:'kg', rating:4, type:'Vegetable', image:'https://cdn.tridge.com/attachment-file/07/8a/73/078a730bd4606313cff2e0c24653f46294594501/Fresh-Potato-Vegetable-By-HugeHaat.jpg'},
+  {id:3,  title:'Onion',         about:'Kitchen essential onions',   price:26, unit:'kg', rating:4, type:'Vegetable', image:'https://m.media-amazon.com/images/I/81mnbeZrRZL.jpg'},
+  {id:4,  title:'Capsicum',      about:'Crisp green capsicum',       price:35, unit:'kg', rating:4, type:'Vegetable', image:'https://www.freshaisle.com/cdn/shop/products/fresh-capsicum-green-200-350-gm-exotic-vegetables-743.jpg?v=1739195251'},
+  {id:5,  title:'Garlic',        about:'Strong flavour garlic',      price:160,unit:'kg', rating:5, type:'Vegetable', image:'https://m.media-amazon.com/images/I/51BSNgiBDqL._AC_UF894,1000_QL80_.jpg'},
+  {id:6,  title:'Carrot',        about:'Crunchy carrots',            price:60, unit:'kg', rating:4, type:'Vegetable', image:'https://www.lovefoodhatewaste.com/sites/default/files/styles/open_graph_image/public/2022-06/Carrots.jpg.webp?itok=aBgglla9'},
+  {id:7,  title:'Cucumber',      about:'Cool cucumbers',             price:40, unit:'kg', rating:3, type:'Vegetable', image:'https://www.allthatgrows.in/cdn/shop/products/Cucumber.jpg?v=1598080603'},
+  {id:8,  title:'Spinach',       about:'Fresh palak leaves',         price:35, unit:'bunch', rating:4,type:'Vegetable', image:'https://www.mahagro.com/cdn/shop/articles/spinach.jpg?v=1490962590'},
+  {id:9,  title:'Broccoli',      about:'Farm-fresh broccoli',        price:80, unit:'kg', rating:5, type:'Vegetable', image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8FUZJG3XNWoZnfaruVZHrXTfz31kQ0F2c1Q&s'},
+  {id:10, title:'Cauliflower',   about:'Tight white florets',        price:55, unit:'kg', rating:4, type:'Vegetable', image:'https://m.media-amazon.com/images/I/91EdPVzD99L._AC_UF1000,1000_QL80_.jpg'},
+  {id:11, title:'Green Beans',   about:'Tender french beans',        price:70, unit:'kg', rating:4, type:'Vegetable', image:'https://images.everydayhealth.com/images/diet-nutrition/potential-health-benefits-of-green-beans-1440x810.jpg?sfvrsn=f52328f0_5'},
+  {id:12, title:'Brinjal',       about:'Glossy purple brinjal',      price:45, unit:'kg', rating:3, type:'Vegetable', image:'https://organicbazar.net/cdn/shop/products/Untitled-design-28.jpg?v=1760791517'},
+  {id:13, title:'Peas',          about:'Green garden peas',          price:90, unit:'kg', rating:5, type:'Vegetable', image:'https://images.indianexpress.com/2023/12/green-peas.jpg'},
+  {id:14, title:'Pumpkin',       about:'Rich orange pumpkin',        price:40, unit:'kg', rating:4, type:'Vegetable', image:'https://images.immediate.co.uk/production/volatile/sites/30/2022/08/Pumpkin-sliced-open-f2b8dde.jpg?resize=1200%2C630'},
+  {id:15, title:'Bottle Gourd',  about:'Light and fresh lauki',      price:30, unit:'kg', rating:3, type:'Vegetable', image:'https://dookan.com/cdn/shop/files/1bt40V-27gt8TFwaTnl35RW-G7j3To3Xo.png?v=1755882164&width=1445'},
+
+  // Fruits
+  {id:16, title:'Apple',         about:'Kashmiri apples',            price:120,unit:'kg', rating:5, type:'Fruit',     image:'https://5.imimg.com/data5/AK/RA/MY-68428614/apple.jpg'},
+  {id:17, title:'Banana',        about:'Sweet bananas',              price:60, unit:'dozen', rating:4,type:'Fruit',   image:'https://fruitfortheoffice.co.uk/media/.renditions/wysiwyg/42e9as7nataai4a6jcufwg.jpeg'},
+  {id:18, title:'Orange',        about:'Juicy oranges',              price:80, unit:'kg', rating:5, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQjqoE0rozAip_Gyvo3YxSmK48GZkIFxqFHTg&s'},
+  {id:19, title:'Grapes',        about:'Seedless grapes',            price:90, unit:'kg', rating:4, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-cQz4yuc1WzNo98EOXHuT1lJSvoHp_Gr_mg&s'},
+  {id:20, title:'Mango',         about:'Alphonso mangoes',           price:150,unit:'kg', rating:5, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTbmA38_fFi4xWK-L5Ml_cwmGTHcZEJq7xoUA&s'},
+  {id:21, title:'Pineapple',     about:'Tropical pineapple',         price:90, unit:'pc', rating:4, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSZVVBFkiNhrv5WC598jOiL8qAvF67CCmPM6Q&s'},
+  {id:22, title:'Papaya',        about:'Healthy papaya',             price:65, unit:'kg', rating:4, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTe5OeqGvSwWl9oP4-2hvkE66_lO98zwIFlwA&s'},
+  {id:23, title:'Guava',         about:'Pink flesh guava',           price:55, unit:'kg', rating:4, type:'Fruit',     image:'https://static.toiimg.com/thumb/msid-123918203,width-1280,height-720,resizemode-4/123918203.jpg'},
+  {id:24, title:'Pomegranate',   about:'Ruby arils',                 price:140,unit:'kg', rating:5, type:'Fruit',     image:'https://m.media-amazon.com/images/I/611a1wD9ZGL._AC_UF894,1000_QL80_.jpg'},
+  {id:25, title:'Pear',          about:'Crisp pears',                price:110,unit:'kg', rating:4, type:'Fruit',     image:'https://microgreens.co.in/cdn/shop/files/pear-indian_png_bd8fae43-5b3f-48c4-8ec3-e6d5dbf9d4b7.png?v=1740557310'},
+  {id:26, title:'Strawberry',    about:'Fresh strawberries',         price:220,unit:'kg', rating:5, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsfc_j-AdJhYQPXLocPvka0IBx_cgUclHDlA&s'},
+  {id:27, title:'Watermelon',    about:'Summer watermelon',          price:40, unit:'kg', rating:5, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhTn9mIiFqW_tqIhD1fi5nLBV--vF1fGLrEQ&s'},
+  {id:28, title:'Kiwi',          about:'Imported kiwi',              price:200,unit:'kg', rating:4, type:'Fruit',     image:'https://cdn.britannica.com/45/126445-050-4C0FA9F6/Kiwi-fruit.jpg'},
+  {id:29, title:'Blueberry',     about:'Sweet blueberries',          price:350,unit:'kg', rating:5, type:'Fruit',     image:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQHtYFwF6HuslDuCF7eTG1eNh3wWYO6dTKOjg&s'},
+  {id:30, title:'Litchi',        about:'Seasonal litchi',            price:180,unit:'kg', rating:5, type:'Fruit',     image:'https://dukaan.b-cdn.net/700x700/webp/730950/570a0a01-8039-4174-b518-9bf54edfe5fb/lichies-500x500-1-34408de2-771c-4b30-8037-37d401ddb7c5.png'},
+];
+
+/* ===================== STATE ===================== */
+let filtered = [...products];
+const itemsPerPage = 12;     // good UX with pagination
+let currentPage = 1;
+let cart = JSON.parse(localStorage.getItem('vezify_cart') || '[]');
+
+/* ===================== HELPERS ===================== */
+const el = id => document.getElementById(id);
+
+function saveCart(){
+  localStorage.setItem('vezify_cart', JSON.stringify(cart));
+}
+
+function rupees(n){ return new Intl.NumberFormat('en-IN').format(n); }
+
+function updateCartCount(){
+  el('cartCount').textContent = cart.reduce((a,c)=>a + c.qty, 0);
+}
+
+/* ===================== RENDER GRID ===================== */
+function renderProducts(page=1){
+  const grid = el('productGrid');
+  grid.innerHTML = '';
+  const start = (page-1)*itemsPerPage;
+  const end   = start + itemsPerPage;
+  const list  = filtered.slice(start, end);
+
+  list.forEach(prod=>{
+    const stars = Array.from({length:5},(_,i)=> i<prod.rating ? '<i class="fa-solid fa-star"></i>' : '<i class="fa-regular fa-star"></i>').join('');
+    const card = document.createElement('div');
+    card.className = 'col-6-2 col-md-4-3 col-lg-3-4';
+    card.innerHTML = `
+      <div class="card-product text-center ">
+        <img src="${prod.image}" alt="${prod.title}" loading="lazy">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-center mb-1">
+            <span class="badge badge-type text-center">${prod.type}</span>
+            <div class="rating" title="${prod.rating} stars">${stars}</div>
+          </div>
+          <h6 class="card-title mb-1">${prod.title}</h6>
+          <p class="text-muted small mb-2">${prod.about}</p>
+          <div class="d-flex justify-content-between align-items-center">
+            <div class="price">₹${rupees(prod.price)} / ${prod.unit}</div>
+            <div class="qty-wrap input-group input-group-sm" style="width:50px">
+              <span class="input-group-text">Qty</span>
+              <input type="number" min="1" value="1" class="form-control qty-input" aria-label="Quantity">
+            </div>
+          </div>
+          <div class="d-flex gap-2 mt-3">
+            <button class="btn btn-green w-100 btn-add"><i class="fa fa-cart-plus me-1"></i>Add to Cart</button>
+            <a class="btn btn-dark-red w-100" href="Order.html"><i class="fa fa-bolt me-1"></i>Order Now</a>
+          </div>
+        </div>
+      </div>
+    `;
+
+    // bind actions
+    const qtyInput = card.querySelector('.qty-input');
+    card.querySelector('.btn-add').addEventListener('click', ()=>{
+      const qty = Math.max(1, parseInt(qtyInput.value || '1',10));
+      addToCart(prod.id, qty);
+    });
+
+    grid.appendChild(card);
+  });
+}
+
+/* ===================== PAGINATION ===================== */
+function renderPagination(){
+  const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
+  const pag = el('pagination');
+  pag.innerHTML = '';
+
+  const makePage = (label, page, disabled=false, active=false)=>{
+    const li = document.createElement('li');
+    li.className = `page-item ${disabled?'disabled':''} ${active?'active':''}`;
+    li.innerHTML = `<a href="#" class="page-link">${label}</a>`;
+    li.querySelector('a').onclick = (e)=>{
+      e.preventDefault();
+      if(disabled) return;
+      currentPage = page;
+      renderProducts(currentPage);
+      renderPagination();
+      window.scrollTo({top:0, behavior:'smooth'});
+    };
+    return li;
+  };
+
+  pag.appendChild(makePage('«', Math.max(1,currentPage-1), currentPage===1));
+  for(let i=1;i<=totalPages;i++){
+    pag.appendChild(makePage(i, i, false, i===currentPage));
+  }
+  pag.appendChild(makePage('»', Math.min(totalPages,currentPage+1), currentPage===totalPages));
+}
+
+/* ===================== CART ===================== */
+function addToCart(id, qty=1){
+  const prod = products.find(p=>p.id===id);
+  if(!prod) return;
+  const existing = cart.find(c=>c.id===id);
+  if(existing){ existing.qty += qty; }
+  else{ cart.push({id:prod.id, title:prod.title, price:prod.price, unit:prod.unit, image:prod.image, qty}); }
+  saveCart();
+  updateCartCount();
+}
+
+function removeFromCart(id){
+  cart = cart.filter(c=>c.id!==id);
+  saveCart();
+  updateCartCount();
+  openCart(); // re-render
+}
+
+function updateQty(id, delta){
+  const item = cart.find(c=>c.id===id);
+  if(!item) return;
+  item.qty = Math.max(1, item.qty + delta);
+  saveCart();
+  updateCartCount();
+  openCart();
+}
+
+function cartTotal(){
+  return cart.reduce((sum,i)=> sum + i.price * i.qty, 0);
+}
+
+function openCart(){
+  const box = el('cartItems');
+  if(cart.length===0){
+    box.innerHTML = `<div class="text-center text-muted py-4">Your cart is empty.</div>`;
+  }else{
+    box.innerHTML = cart.map(i=>`
+      <div class="card mb-2">
+        <div class="row g-0 align-items-center ">
+          <div class="col-3 col-md-2">
+            <img src="${i.image}" alt="${i.title}" class="img-fluid rounded-start" style="height:85px; width:150px;  object-fit:cover; margin:8px; border-radius:8px; ">
+          </div>
+          <div class="col-9 col-md-6">
+            <div class="card-body py-2">
+              <h6 class="card-title mb-1 text-al">${i.title}</h6>
+              <div class="text-muted small">₹${rupees(i.price)} / ${i.unit}</div>
+              <div class="d-flex align-items-center gap-2 mt-1">
+                <button class="btn btn-outline-secondary btn-sm" onclick="updateQty(${i.id}, -1)">−</button>
+                <span class="fw-bold">${i.qty}</span>
+                <button class="btn btn-outline-secondary btn-sm" onclick="updateQty(${i.id}, 1)">+</button>
+              </div>
+            </div>
+          </div>
+          <div class="col-6 col-md-2 text-md-end px-3">
+            <div class="fw-bold">₹${rupees(i.price * i.qty)}</div>
+          </div>
+          <div class="col-6 col-md-2 text-end pe-3">
+            <button class="btn btn-outline-danger btn-sm" onclick="removeFromCart(${i.id})"><i class="fa fa-trash"></i></button>
+          </div>
+        </div>
+      </div>
+    `).join('');
+  }
+  el('cartTotal').textContent = rupees(cartTotal());
+  new bootstrap.Modal('#cartModal').show();
+}
+
+el('cartBtn').addEventListener('click', openCart);
+el('clearCartBtn').addEventListener('click', ()=>{
+  cart = [];
+  saveCart();
+  updateCartCount();
+  openCart();
+});
+
+/* ===================== SEARCH + AUTOSUGGEST ===================== */
+const allNames = [...new Set(products.map(p=>p.title))].sort();
+
+function fuzzyMatch(str, search){
+  str = str.toLowerCase(); search = search.toLowerCase();
+  let i=0, j=0;
+  while(i<str.length && j<search.length){ if(str[i]===search[j]) j++; i++; }
+  return j===search.length;
+}
+
+function showSuggestions(query){
+  const box = el('suggestBox');
+  if(!query){
+    box.style.display='none';
+    box.innerHTML='';
+    return;
+  }
+  const list = allNames
+    .filter(name=> fuzzyMatch(name, query))
+    .slice(0, 12);
+
+  if(list.length===0){ box.style.display='none'; box.innerHTML=''; return; }
+
+  box.innerHTML = list.map(name => {
+    const type = products.find(p=>p.title===name)?.type || '';
+    return `<div class="suggest-item" data-name="${name}">
+              <span>${name}</span>
+              <span class="suggest-type">${type}</span>
+            </div>`;
+  }).join('');
+  box.style.display='block';
+
+  box.querySelectorAll('.suggest-item').forEach(item=>{
+    item.addEventListener('click', ()=>{
+      el('searchInput').value = item.dataset.name;
+      box.style.display='none';
+      triggerSearch();
+    });
+  });
+}
+
+function triggerSearch(){
+  const val = el('searchInput').value.trim();
+  if(val){
+    filtered = products.filter(p=> fuzzyMatch(p.title, val) || fuzzyMatch(p.about, val) || fuzzyMatch(p.type, val));
+    currentPage = 1;
+    el('resetBtn').style.display = 'inline-block';
+  }else{
+    filtered = [...products];
+    el('resetBtn').style.display = 'none';
+  }
+  renderProducts(currentPage);
+  renderPagination();
+}
+
+el('searchBtn').addEventListener('click', triggerSearch);
+el('searchInput').addEventListener('keydown', (e)=>{
+  if(e.key==='Enter'){ e.preventDefault(); triggerSearch(); }
+});
+el('searchInput').addEventListener('input', (e)=> showSuggestions(e.target.value));
+document.addEventListener('click', (e)=>{
+  if(!el('suggestBox').contains(e.target) && e.target !== el('searchInput')){
+    el('suggestBox').style.display='none';
+  }
+});
+
+el('resetBtn').addEventListener('click', ()=>{
+  el('searchInput').value='';
+  filtered = [...products];
+  currentPage = 1;
+  renderProducts(currentPage);
+  renderPagination();
+  el('resetBtn').style.display='none';
+});
+
+/* ===================== INIT ===================== */
+renderProducts(currentPage);
+renderPagination();
+updateCartCount();
+
+/* expose for inline handlers in cart template */
+window.updateQty = updateQty;
+window.removeFromCart = removeFromCart;
+</script>
+</body>
+</html>
